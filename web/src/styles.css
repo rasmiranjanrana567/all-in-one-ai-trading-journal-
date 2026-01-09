@@ -1,0 +1,22 @@
+:root{
+  --bg:#0b0b0c; --panel:#0f1720; --text:#e6eef8; --muted:#94a3b8; --accent:#60a5fa
+}
+body{font-family:Inter, system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial; margin:0; background:var(--bg); color:var(--text)}
+.auth-card{max-width:420px;margin:80px auto;padding:24px;background:var(--panel);border-radius:8px}
+.auth-card input{display:block;width:100%;margin:8px 0;padding:10px;border-radius:6px;border:1px solid #223}
+.auth-card button{padding:10px 14px;border-radius:6px;background:var(--accent);color:#021}
+.dashboard header{display:flex;justify-content:space-between;align-items:center;padding:16px}
+.disclaimer{font-size:12px;color:var(--muted)}
+.trades-table{padding:16px}
+.table-scroll{overflow:auto}
+table{width:100%;border-collapse:collapse}
+th,td{padding:8px;border-bottom:1px solid #253}
+.table-controls{display:flex;justify-content:space-between;margin-bottom:8px}
+.timer{background:#071526;padding:8px;border-radius:6px;color:#98a}
+.trade-form input, .trade-form select{background:transparent;border:1px solid #233;padding:8px;border-radius:6px;color:var(--text)}
+.trade-form button{padding:8px 10px;border-radius:6px;background:var(--accent);color:#021}
+.grid-table{width:100%;border-collapse:collapse}
+.grid-table th{background:#071526;padding:8px;text-align:left}
+.grid-table td{padding:8px;border-bottom:1px solid #253}
+.focused-row{background:#071a2a}
+.inline-input{width:100%;background:transparent;border:1px solid #2b3;padding:6px;border-radius:4px;color:var(--text)}

@@ -1,0 +1,87 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id         String   @id @default(cuid())
+  email      String   @unique
+  password   String
+  name       String?
+  role       Role     @default(USER)
+  plan       Plan     @default(FREE)
+  createdAt  DateTime @default(now())
+  trades     Trade[]
+}
+
+enum Role {
+  ADMIN
+  USER
+}
+
+enum Plan {
+  FREE
+  PRO
+}
+
+model Trade {
+  id                  String   @id @default(cuid())
+  user                User     @relation(fields: [userId], references: [id])
+  userId              String
+  date                DateTime
+  day                 String
+  instrument          String
+  market              Market
+  buySell             String
+  optionType          String
+  entryTime           String?
+  exitTime            String?
+  entryPrice          Float?
+  exitPrice           Float?
+  quantity            Float?
+  premium             Float?
+  stopLoss            Float?
+  target              Float?
+  riskAmount          Float?
+  rewardAmount        Float?
+  riskRewardRatio     Float?
+  grossPnL            Float?
+  charges             Float?
+  netPnL              Float?
+  tradeResult         TradeResult
+  strategyUsed        String?
+  reasonForEntry      String?
+  reasonForExit       String?
+  mistakeInEntry      String?
+  mistakeInExit       String?
+  emotionBeforeTrade  String?
+  emotionDuringTrade  String?
+  emotionAfterTrade   String?
+  confidenceLevel     Int?
+  learningFromTrade   String?
+  tradeNote           String?
+  rules               String?
+  currency            Currency @default(INR)
+  createdAt           DateTime @default(now())
+}
+
+enum Market {
+  CASH
+  FNO
+  CRYPTO
+}
+
+enum TradeResult {
+  WIN
+  LOSS
+  BE
+}
+
+enum Currency {
+  INR
+  USD
+}

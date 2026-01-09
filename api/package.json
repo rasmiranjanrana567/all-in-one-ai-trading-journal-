@@ -1,0 +1,29 @@
+{
+  "name": "all-in-one-ai-trading-journal-api",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "src/index.js",
+  "license": "MIT",
+  "scripts": {
+    "dev": "node --enable-source-maps src/index.js",
+    "start": "node src/index.js",
+    "migrate": "prisma migrate dev --name init",
+    "prisma:studio": "prisma studio",
+    "seed": "node prisma/seed.js"
+  },
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "jsonwebtoken": "^9.0.0",
+    "openai": "^4.0.0",
+    "prisma": "^5.12.0",
+    "@prisma/client": "^5.12.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1",
+    "csv-stringify": "^6.3.0",
+    "node-fetch": "^3.4.1"
+  }
+}
